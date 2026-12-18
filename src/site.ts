@@ -31,8 +31,12 @@ export const site = {
     place: 'Location announced on the mailing list',
   },
 
-  // Required by Constitution, Art. VIII §4.
-  openToAll: 'Agora is open to all Princeton University students.',
+  // Shown in every page's footer. Required by Constitution, Art. VIII §4 (state that Agora
+  // is open to all Princeton University students), in the wording the user supplied on
+  // 2026-12-18, close to USG's club requirement ("open to all Princeton University
+  // undergraduates interested in supporting the organization's mission").
+  openToAll:
+    'This organization is open to all Princeton University students interested in supporting our organization’s mission, regardless of identity, such as sex, ethnicity, national origin, or other protected characteristics.',
 };
 
 export const nav = [

@@ -10,6 +10,7 @@ Audience: Princeton undergraduates first (recruit them and keep them informed). 
 - The reading schedule must stay public (Art. VIII §3). It lives on the Discussions page, `/discussions` (`/readings` redirects there).
 - Agora takes **no institutional position** on political, religious or ideological questions (Art. V §6). Site copy must stay neutral.
 - No dues, no application, readings free. Never imply otherwise.
+- **Membership is open to graduate students too** (user's decision, 2026-12-18): site copy says any Princeton University student, undergraduate or graduate, can join, with no "by invitation" wording. The footer carries the user's nondiscrimination statement (`site.openToAll`). The ratified constitution still says undergraduates (Preamble 5, Art. II §1 and §5, Art. VIII §3); update those only once an amendment is adopted under Art. IX.
 - Don't use Princeton's shield or logo, or imply that the site is an official University page.
 - The constitution text must match the ratified PDF word for word. Edit only when an amendment is adopted.
 
