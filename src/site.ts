@@ -1,7 +1,7 @@
 // Site-wide settings. Edit these values; every page reads from here.
 // Anything marked TODO is a placeholder that still needs a real value.
 
-// Prefixes internal links with the site's base path (/agora on GitHub Pages).
+// Prefixes internal links with the site's base path, if it has one (none at princetonagora.org).
 // Always write internal links as url('/about'), never a bare '/about'.
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const url = (path: string) => `${BASE}${path}`;

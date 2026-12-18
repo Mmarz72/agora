@@ -1,4 +1,4 @@
-# Builds the site and publishes it to GitHub Pages: https://mmarz72.github.io/agora/
+# Builds the site and publishes it to GitHub Pages: https://princetonagora.org
 # Runs on every push to main, every Monday (so the home page's "next reading" moves on
 # after each Sunday), and on demand from the Actions tab.
 name: Deploy to GitHub Pages
