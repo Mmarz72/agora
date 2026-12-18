@@ -28,7 +28,7 @@ Agora takes its name from the public square of ancient Athens, where citizens ga
 
 ## Article III: Officers
 
-**Section 1.** There shall be an Executive Board of Officers, which shall consist of the following: two Co-Presidents, a Vice President, a Treasurer, a Secretary, and a Director of Readings. No person shall hold more than one office at the same time.
+**Section 1.** There shall be an Executive Board of Officers, which shall consist of the following: two Co-Presidents, a Vice President, a Treasurer, a Secretary, and a Director of Readings. No person shall hold more than one office at the same time, except that an officer may serve in a vacant office on an interim basis until it is filled.
 
 **Section 2.** The Executive Board shall be empowered to:
 
