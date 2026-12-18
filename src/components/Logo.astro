@@ -1,0 +1,24 @@
+---
+// The Agora wordmark, traced from brand/agora-logo-source.png into src/assets/agora-logo.svg.
+// It's drawn as a mask filled with the current text colour, so one cached file serves every
+// page and the colour can change with the background. Size it by setting a width.
+// Decorative here: whatever wraps it supplies the accessible name ("Agora").
+import logoUrl from '../assets/agora-logo.svg?url';
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<span class:list={['logo', className]} style={`--logo-src: url(${logoUrl})`} aria-hidden="true"></span>
+
+<style>
+  .logo {
+    display: block;
+    aspect-ratio: 2888 / 488;
+    background: currentColor;
+    -webkit-mask: var(--logo-src) center / contain no-repeat;
+    mask: var(--logo-src) center / contain no-repeat;
+  }
+  /* High-contrast modes would repaint the fill as the page background, hiding the mark. */
+  @media (forced-colors: active) {
+    .logo { forced-color-adjust: none; background: CanvasText; }
+  }
+</style>

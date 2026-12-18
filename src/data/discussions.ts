@@ -1,41 +1,54 @@
-// The public reading schedule (Constitution, Art. VIII §3).
+// The public discussion schedule (Constitution, Art. VIII §3: the reading schedule).
 //
-// Empty until the first schedule is approved. While it's empty, the Readings page
-// says the schedule will be posted there and the home page says "To be announced".
+// Each Sunday is one discussion: a topic, sometimes a guest, and a few readings to do
+// beforehand so the conversation can skip the basics. The Discussions page lists them;
+// the home page shows the next one.
 //
-// To add a session, add an entry like this (dates are YYYY-MM-DD, a Sunday):
+// To add a discussion, add an entry like this:
 //
 //   {
-//     date: '2027-02-07',
-//     semester: 'Spring 2027',
-//     title: 'Federalist No. 10',
-//     author: 'James Madison',
-//     year: '1787',
+//     date: '2027-02-07',            // a Sunday, YYYY-MM-DD; leave out while unscheduled
+//     semester: 'Spring 2027',       // groups the archive; leave out while unscheduled
+//     topic: 'Faction',
+//     question: 'Can a republic survive parties?',   // optional, one opening question
+//     guest: { name: 'Jane Doe', role: 'Professor of Politics' },   // optional
+//     leader: 'John Doe',            // optional Discussion Leader
 //     field: 'Politics',
-//     leader: 'Jane Doe',                       // optional
-//     link: 'https://example.com/reading.pdf',  // optional
+//     readings: [
+//       { title: 'Federalist No. 10', author: 'James Madison', year: '1787',
+//         link: 'https://example.com/reading.pdf', note: 'Start here' },
+//     ],
 //   },
 //
-// The site works out on its own which sessions are upcoming and which are past.
+// Undated discussions show "Date to come" after the dated ones. The site works out on
+// its own which discussions are upcoming and which are past.
 
 export type Field =
   | 'Philosophy'
   | 'Politics'
+  | 'Law'
   | 'Economics'
   | 'Technology & AI'
   | 'History'
   | 'Current Events';
 
-export interface Session {
-  date: string;
-  semester: string; // e.g. "Fall 2026"; used to group the archive
+export interface Reading {
   title: string;
   author: string;
-  year?: string; // year the text was written
-  field: Field;
-  leader?: string; // Discussion Leader; leave blank if not yet appointed
-  question?: string; // one opening discussion question
-  link?: string; // where members can get the reading
+  year?: string;
+  link?: string; // where members can get it
+  note?: string; // a few words, e.g. which part to read
 }
 
-export const sessions: Session[] = [];
+export interface Discussion {
+  date?: string;
+  semester?: string; // e.g. "Spring 2027"; used to group the archive
+  topic: string;
+  question?: string;
+  guest?: { name: string; role?: string };
+  leader?: string; // Discussion Leader; leave blank if not yet appointed
+  field: Field;
+  readings: Reading[];
+}
+
+export const discussions: Discussion[] = [];

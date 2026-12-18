@@ -1,5 +1,6 @@
 ---
 import { site, nav, url } from '../site';
+import Logo from './Logo.astro';
 interface Props { overlay?: boolean }
 const { overlay = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '');
@@ -7,7 +8,7 @@ const path = Astro.url.pathname.replace(/\/$/, '');
 {site.draft && <div class="draft">Draft. Some details are placeholders.</div>}
 <header class:list={['header', { 'header--overlay': overlay }]}>
   <div class="wrap header__inner">
-    <a href={url('/')} class="brand">Agora</a>
+    <a href={url('/')} class="brand" aria-label="Agora, home"><Logo /></a>
     <nav aria-label="Main">
       <ul>
         {nav.map((item) => (
@@ -36,7 +37,11 @@ const path = Astro.url.pathname.replace(/\/$/, '');
     border-bottom: 0; color: var(--paper);
   }
   .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
-  .brand { font-family: var(--display); font-size: 1.75rem; line-height: 1; text-decoration: none; }
+  /* The logo in its own orange on white; white over the photo, where thin orange
+     strokes at this size get lost against the sky. The hero carries the orange mark there. */
+  .brand { display: block; width: 128px; color: var(--orange); position: relative; }
+  .header--overlay .brand { color: var(--paper); }
+  .brand::before { content: ''; position: absolute; inset: -12px -8px; } /* larger tap area */
   ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(16px, 3vw, 36px); }
   nav a { position: relative; text-decoration: none; font-size: 1.0625rem; }
   /* Widens the tap area to about 44px without changing the layout. */

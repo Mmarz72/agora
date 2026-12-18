@@ -37,7 +37,7 @@ export const site = {
 
 export const nav = [
   { href: url('/about'), label: 'About' },
-  { href: url('/readings'), label: 'Readings' },
+  { href: url('/discussions'), label: 'Discussions' },
   { href: url('/people'), label: 'People' },
   { href: url('/join'), label: 'Join' },
 ];

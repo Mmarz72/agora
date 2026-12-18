@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site, url } from '../site';
-import { thisWeek, formatDate } from '../data/schedule';
+import { next, formatDate } from '../data/schedule';
+import Logo from '../components/Logo.astro';
 ---
 <Base overlayHeader>
   <section class="hero">
@@ -22,7 +23,7 @@ import { thisWeek, formatDate } from '../data/schedule';
       />
     </picture>
     <div class="wrap hero__content">
-      <h1 class="hero__word">Agora</h1>
+      <h1 class="hero__word"><span class="sr-only">Agora</span><Logo /></h1>
       <div class="hero__text">
         <p>A weekly reading and discussion society at Princeton University. Sundays during term.</p>
         {site.mailingListUrl
@@ -42,19 +43,19 @@ import { thisWeek, formatDate } from '../data/schedule';
     </div>
 
     <div class="next">
-      {thisWeek ? (
+      {next ? (
         <>
-          <p class="muted">{formatDate(thisWeek.date, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
-          <p class="next__title">{thisWeek.title}</p>
-          <p class="next__author">{thisWeek.author}</p>
-          <a href={url('/readings')}>Full schedule</a>
+          <p class="muted">{next.date ? formatDate(next.date, { weekday: 'long', month: 'long', day: 'numeric' }) : 'Coming soon'}</p>
+          <p class="next__title">{next.topic}</p>
+          <p class="next__author">{next.guest ? `With ${next.guest.name}` : next.leader ? `Led by ${next.leader}` : ''}</p>
+          <a href={url('/discussions')}>What to read beforehand</a>
         </>
       ) : (
         <>
-          <p class="muted">First reading</p>
+          <p class="muted">First discussion</p>
           <p class="next__title">To be announced</p>
-          <p class="next__author">The schedule will be posted on the Readings page.</p>
-          <a href={url('/readings')}>Reading schedule</a>
+          <p class="next__author">The schedule will be posted on the Discussions page.</p>
+          <a href={url('/discussions')}>Discussion schedule</a>
         </>
       )}
     </div>
@@ -119,12 +120,9 @@ import { thisWeek, formatDate } from '../data/schedule';
   /* The button's slate text colour would make a slate focus ring, invisible on the photo. */
   .hero__text .button:focus-visible { outline-color: var(--paper); }
   .hero__word {
-    font-family: var(--display);
-    font-size: clamp(7.5rem, 32vw, 28.5rem);
-    letter-spacing: -0.015em;
-    line-height: 0.78;
-    margin-left: -0.03em;
-    padding-bottom: 0.24em; /* room for the g's descender */
+    color: var(--orange);
+    margin: 0;
+    padding-bottom: clamp(8px, 2vw, 24px);
     pointer-events: none; /* decorative wordmark; never block clicks */
   }
 
@@ -142,7 +140,6 @@ import { thisWeek, formatDate } from '../data/schedule';
     .below { grid-template-columns: 1fr; }
   }
   @media (max-width: 600px) {
-    .hero__word { font-size: 41vw; }
     /* On phones the nav wraps to a second row, lower down over brighter sky. */
     .hero::after {
       background:

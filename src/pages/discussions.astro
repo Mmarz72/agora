@@ -1,59 +1,75 @@
 ---
 import Base from '../layouts/Base.astro';
 import { upcoming, archiveBySemester, formatDate } from '../data/schedule';
+import type { Discussion } from '../data/discussions';
 import { site } from '../site';
 
 const archive = archiveBySemester();
 const short = { month: 'short', day: 'numeric' } as const;
+const when = (d: Discussion) => (d.date ? formatDate(d.date, short) : 'Date to come');
+const byline = (r: Discussion['readings'][number]) => (r.year ? `${r.author}, ${r.year}` : r.author);
 ---
-<Base title="Readings" description="Agora's reading schedule and archive. Anyone at Princeton can read along.">
+<Base title="Discussions" description="What Agora is discussing each Sunday, and what to read beforehand. Anyone at Princeton can read along.">
   <div class="wrap">
-    <h1 class="page-title">Readings</h1>
-    <p class="intro">Readings go out by Wednesday and take about ninety minutes. Anyone can read along.</p>
+    <h1 class="page-title">Discussions</h1>
+    <p class="intro">
+      Each Sunday is one conversation. Do the readings first, so we can skip the basics and get to
+      the questions. Anyone can read along.
+    </p>
 
-    <section>
-      <h2>Coming up</h2>
-      {upcoming.length === 0
-        ? (
+    {[
+      { heading: 'Coming up', list: upcoming, past: false },
+      ...archive.map(([semester, list]) => ({ heading: semester, list, past: true })),
+    ].map(({ heading, list, past }) => (
+      <section>
+        <h2>{heading}</h2>
+        {list.length === 0 ? (
           <div class="list list--empty">
             <p class="muted">
-              The first schedule will be posted here.
-              {site.mailingListUrl && <><a href={site.mailingListUrl}>Join the mailing list</a> to hear when it’s up.</>}
+              The first discussions will be posted here.
+              {site.mailingListUrl && <> <a href={site.mailingListUrl}>Join the mailing list</a> to hear when they’re up.</>}
             </p>
           </div>
-        )
-        : (
+        ) : (
           <ol class="list">
-            {upcoming.map((s) => (
+            {list.map((d, i) => (
               <li>
-                <span class="date">{formatDate(s.date, short)}</span>
-                <span class="work">
-                  {s.link ? <a href={s.link}>{s.title}</a> : s.title}
-                  <span class="by">{s.author}</span>
-                </span>
-                <span class="field">{s.field}</span>
+                <span class="date">{when(d)}</span>
+                <div class="main">
+                  <h3 class="topic">{d.topic}</h3>
+                  {d.guest && (
+                    <p class="guest">With {d.guest.name}{d.guest.role && <>, {d.guest.role}</>}</p>
+                  )}
+                  {d.leader && <p class="guest">Led by {d.leader}</p>}
+                  {d.question && <p class="question">{d.question}</p>}
+                  {d.readings.length > 0 && (
+                    <details open={!past && i === 0}>
+                      <summary>
+                        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5" /></svg>
+                        <span class="summary__label">{past ? 'Readings' : 'Read beforehand'}</span>
+                        <span class="count">({d.readings.length})</span>
+                      </summary>
+                      <ul class="readings">
+                        {d.readings.map((r) => (
+                          <li>
+                            {r.link ? <a href={r.link}>{r.title}</a> : <span>{r.title}</span>}
+                            <span class="by">{byline(r)}</span>
+                            {r.note && <span class="note">{r.note}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </div>
+                <span class="field">{d.field}</span>
               </li>
             ))}
           </ol>
         )}
-    </section>
-
-    {archive.map(([semester, list]) => (
-      <section>
-        <h2>{semester}</h2>
-        <ol class="list">
-          {list.map((s) => (
-            <li>
-              <span class="date">{formatDate(s.date, short)}</span>
-              <span class="work">{s.title}<span class="by">{s.author}</span></span>
-              <span class="field">{s.field}</span>
-            </li>
-          ))}
-        </ol>
       </section>
     ))}
 
-    <p class="propose muted">To propose a reading, tell the Director of Readings or bring it up at a session.</p>
+    <p class="propose muted">To suggest a topic or a reading, tell the Director of Readings or bring it up on a Sunday.</p>
   </div>
 </Base>
 
@@ -61,20 +77,52 @@ const short = { month: 'short', day: 'numeric' } as const;
   section { margin-top: clamp(40px, 6vw, 64px); }
   h2 { font-size: 1.125rem; font-weight: 700; margin-bottom: 12px; }
   .list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--orange); }
-  .list li {
-    display: grid; grid-template-columns: 7rem 1fr 10rem; gap: 16px; align-items: baseline;
-    padding: 16px 0; border-bottom: 1px solid var(--rule);
+  .list > li {
+    display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 10rem; gap: 16px; align-items: baseline;
+    padding: 20px 0 24px; border-bottom: 1px solid var(--rule);
   }
   .list--empty { padding: 16px 0; border-bottom: 1px solid var(--rule); }
   .list--empty p { margin: 0; }
   .date { color: var(--stone); font-variant-numeric: tabular-nums; }
-  .work { font-size: 1.25rem; line-height: 1.3; }
-  .by { display: block; font-size: 1rem; color: var(--stone); }
   .field { color: var(--stone); font-size: 0.9375rem; text-align: right; }
+
+  .main { max-width: 40rem; }
+  .topic { font-size: 1.5rem; font-weight: 400; line-height: 1.25; margin: 0; }
+  .guest { color: var(--stone); margin: 4px 0 0; }
+  .question { margin: 12px 0 0; font-size: 1.0625rem; line-height: 1.45; }
+
+  details { margin-top: 14px; }
+  summary {
+    display: inline-flex; align-items: center; gap: 6px;
+    cursor: pointer; list-style: none; padding: 6px 0; /* a taller tap target */
+  }
+  .summary__label {
+    text-decoration: underline; text-decoration-color: var(--orange);
+    text-underline-offset: 0.2em; text-decoration-thickness: 1px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary svg {
+    width: 12px; height: 12px; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+    transition: transform 160ms var(--ease-out);
+  }
+  details[open] summary svg { transform: rotate(90deg); }
+  .count { color: var(--stone); }
+  @media (prefers-reduced-motion: reduce) { summary svg { transition: none; } }
+
+  .readings { list-style: none; margin: 4px 0 0; padding: 0 0 0 18px; }
+  .readings li { padding: 10px 0; }
+  .readings li + li { border-top: 1px solid var(--rule); }
+  .by, .note { display: block; font-size: 0.9375rem; }
+  .by { color: var(--stone); }
+  .note { color: var(--shade); margin-top: 2px; }
+
   .propose { margin-top: 40px; }
 
   @media (max-width: 640px) {
-    .list li { grid-template-columns: 4.5rem 1fr; row-gap: 4px; }
-    .field { grid-column: 2; text-align: left; }
+    .list > li { grid-template-columns: 1fr; row-gap: 4px; }
+    .date, .field { font-size: 0.9375rem; }
+    .field { text-align: left; }
+    .readings { padding-left: 0; }
   }
 </style>

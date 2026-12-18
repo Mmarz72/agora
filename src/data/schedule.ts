@@ -1,28 +1,33 @@
-import { sessions, type Session } from './readings';
+import { discussions, type Discussion } from './discussions';
 
 const toDate = (s: string) => new Date(`${s}T12:00:00`);
 
 // "Today" is the day the site was built. The site is rebuilt on every change,
-// and should also be rebuilt weekly so "This week" stays current.
+// and should also be rebuilt weekly so the next discussion stays current.
 const today = new Date();
 today.setHours(0, 0, 0, 0);
 
-const sorted = [...sessions].sort((a, b) => a.date.localeCompare(b.date));
+const dated = discussions
+  .filter((d) => d.date)
+  .sort((a, b) => a.date!.localeCompare(b.date!));
+const undated = discussions.filter((d) => !d.date);
 
-export const upcoming: Session[] = sorted.filter((s) => toDate(s.date) >= today);
-export const past: Session[] = sorted.filter((s) => toDate(s.date) < today).reverse();
-export const thisWeek: Session | undefined = upcoming[0];
+/** Dated discussions still to come, soonest first, then the ones without a date yet. */
+export const upcoming: Discussion[] = [...dated.filter((d) => toDate(d.date!) >= today), ...undated];
+export const past: Discussion[] = dated.filter((d) => toDate(d.date!) < today).reverse();
+export const next: Discussion | undefined = upcoming[0];
 
 export function formatDate(s: string, opts: Intl.DateTimeFormatOptions = { month: 'long', day: 'numeric' }) {
   return toDate(s).toLocaleDateString('en-US', opts);
 }
 
-/** Past sessions grouped by semester, newest semester first. */
+/** Past discussions grouped by semester, newest semester first. */
 export function archiveBySemester() {
-  const groups = new Map<string, Session[]>();
-  for (const s of past) {
-    if (!groups.has(s.semester)) groups.set(s.semester, []);
-    groups.get(s.semester)!.push(s);
+  const groups = new Map<string, Discussion[]>();
+  for (const d of past) {
+    const key = d.semester ?? 'Earlier';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key)!.push(d);
   }
   return [...groups.entries()];
 }

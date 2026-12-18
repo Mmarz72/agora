@@ -7,4 +7,6 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://mmarz72.github.io',
   base: '/agora',
+  // The schedule page was called Readings until December 2026; keep old links working.
+  redirects: { '/readings': '/agora/discussions' },
 });
